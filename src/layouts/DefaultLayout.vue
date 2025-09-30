@@ -1,11 +1,11 @@
 <template>
   <div class="default-layout">
-
     <main class="default-layout__main">
-
       <div class="default-layout__content">
         <AppHeader />
-        <slot />
+        <div class="default-layout__content-container">
+          <slot />
+        </div>
       </div>
     </main>
   </div>
@@ -27,7 +27,10 @@ import AppHeader from '@/components/Common/AppHeader.vue'
   &__content {
     max-width: 1280px;
     margin: 0 auto;
+  }
 
+  &__content-container {
+    padding-top: 20px;
   }
 }
 </style>

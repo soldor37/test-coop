@@ -1,54 +1,87 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
+import OrderHeader from '@/components/Orders/OrderHeader.vue'
+import OrderForm from '@/components/Orders/OrderForm.vue'
+import OrderView from '@/components/Orders/OrderView.vue'
+import { useOrdersStore } from '@/stores/orders'
+
+const route = useRoute()
+const ordersStore = useOrdersStore()
+
+onMounted(async () => {
+  const orderId = (route.params.id as string) || '1' // По умолчанию загружаем заказ с ID 1
+  await ordersStore.fetchOrder(orderId)
+})
+
+const handleStartEdit = () => {
+  ordersStore.startEdit()
+}
+
+const handleCancelEdit = () => {
+  ordersStore.cancelEdit()
+}
+
+const handleSaveOrder = async () => {
+  try {
+    await ordersStore.saveOrder()
+  } catch (error) {
+    console.error('Ошибка сохранения:', error)
+  }
+}
 </script>
 
 <template>
   <DefaultLayout>
     <div class="order-view">
-      <h1 class="order-view__title">Просмотр заказа</h1>
-
-      <div class="order-view__features">
-        <p class="order-view__features-text">Это выбранные особенности</p>
-        <div class="order-view__tags">
-          <span class="tag tag--green">Аванс</span>
-          <span class="tag tag--gray">Дизайн</span>
-          <span class="tag tag--gray">B2B</span>
+      <OrderHeader />
+      <div class="order-view__container">
+        <div v-if="ordersStore.isLoading" class="order-view__loading">
+          <div class="loading-spinner"></div>
+          <p>Загрузка заказа...</p>
         </div>
-      </div>
 
-      <div class="order-view__details">
-        <div class="order-view__detail-item">
-          <span class="order-view__detail-label">Дедлайн:</span>
-          <span class="order-view__detail-value">04.06.2025</span>
-        </div>
-        <div class="order-view__detail-item">
-          <span class="order-view__detail-label">Город:</span>
-          <span class="order-view__detail-value">Москва</span>
-        </div>
-        <div class="order-view__detail-item">
-          <span class="order-view__detail-label">Вид оплаты:</span>
-          <span class="order-view__detail-value">Материал</span>
-        </div>
-        <div class="order-view__detail-item">
-          <span class="order-view__detail-label">Вес:</span>
-          <span class="order-view__detail-value">200 кг</span>
-        </div>
-      </div>
+        <OrderForm v-else-if="ordersStore.currentOrder && ordersStore.isEditMode" />
 
-      <h2 class="order-view__order-title">Полное название заказа</h2>
+        <OrderView
+          v-else-if="ordersStore.currentOrder"
+          :order="ordersStore.currentOrder"
+          :features="ordersStore.getAllFeatures"
+        />
 
-      <div class="order-view__description">
-        <h3 class="order-view__description-title">Описание заказа</h3>
-        <p class="order-view__description-text">
-          Необходимо создать корпоративный стиль для нашей компании.
-          Включает в себя логотип, цветовую схему, типографику,
-          паттерны и макеты для различных материалов.
-          <a href="#" class="order-view__read-more">Читать дальше ↓</a>
-        </p>
-      </div>
+        <!-- Действия -->
+        <div v-if="ordersStore.currentOrder" class="order-view__actions">
+          <template v-if="!ordersStore.isEditMode">
+            <button type="button" class="btn btn--primary" @click="handleStartEdit">
+              Редактировать
+            </button>
+          </template>
+          <template v-else>
+            <button type="button" class="btn btn--secondary" @click="handleCancelEdit">
+              Отменить
+            </button>
+            <button
+              type="button"
+              class="btn btn--primary"
+              :disabled="!ordersStore.isFormValid || ordersStore.isLoading"
+              @click="handleSaveOrder"
+            >
+              {{ ordersStore.isLoading ? 'Сохранение...' : 'Сохранить' }}
+            </button>
+          </template>
+        </div>
 
-      <div class="order-view__actions">
-        <button class="btn btn--primary">Редактировать</button>
+        <div v-else-if="ordersStore.error" class="order-view__error">
+          <h2>Ошибка загрузки заказа</h2>
+          <p>{{ ordersStore.error }}</p>
+          <button
+            class="btn btn--primary"
+            @click="ordersStore.fetchOrder((route.params.id as string) || '1')"
+          >
+            Попробовать снова
+          </button>
+        </div>
       </div>
     </div>
   </DefaultLayout>
@@ -56,111 +89,45 @@ import DefaultLayout from '@/layouts/DefaultLayout.vue'
 
 <style lang="scss" scoped>
 .order-view {
-  color: #333;
-
-  &__title {
-    font-size: 28px;
-    font-weight: 600;
-    margin: 0 0 24px 0;
-    color: #333;
-
-    @media (max-width: 768px) {
-      font-size: 24px;
-    }
-  }
-
-  &__features {
-    margin-bottom: 32px;
-  }
-
-  &__features-text {
-    font-size: 16px;
-    color: #666;
-    margin: 0 0 12px 0;
-  }
-
-  &__tags {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  &__details {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-    margin-bottom: 32px;
-    padding: 20px;
-    background: #fafafa;
-    border-radius: 8px;
-
-    @media (max-width: 768px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  &__detail-item {
+  &__loading {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-  }
-
-  &__detail-label {
-    font-size: 14px;
-    color: #666;
-    font-weight: 500;
-  }
-
-  &__detail-value {
-    font-size: 16px;
-    color: #333;
-    font-weight: 600;
-  }
-
-  &__order-title {
-    font-size: 24px;
-    font-weight: 600;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
     text-align: center;
-    margin: 32px 0;
-    color: #333;
 
-    @media (max-width: 768px) {
-      font-size: 20px;
+    p {
+      font-size: 18px;
+      color: #666;
     }
   }
 
-  &__description {
-    margin-bottom: 32px;
+  &__container {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
   }
 
-  &__description-title {
-    font-size: 18px;
-    font-weight: 600;
-    margin: 0 0 12px 0;
-    color: #333;
-  }
+  &__error {
+    text-align: center;
+    padding: 40px 20px;
 
-  &__description-text {
-    font-size: 16px;
-    line-height: 1.6;
-    color: #666;
-    margin: 0;
-  }
+    h2 {
+      color: #e53e3e;
+      margin: 0 0 16px 0;
+    }
 
-  &__read-more {
-    color: #1976d2;
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.2s;
-
-    &:hover {
-      color: #1565c0;
-      text-decoration: underline;
+    p {
+      color: #666;
+      margin: 0 0 24px 0;
+      font-size: 16px;
     }
   }
 
   &__actions {
     display: flex;
+    gap: 12px;
     justify-content: flex-end;
     margin-top: 32px;
 
@@ -170,20 +137,21 @@ import DefaultLayout from '@/layouts/DefaultLayout.vue'
   }
 }
 
-.tag {
-  padding: 6px 12px;
-  border-radius: 16px;
-  font-size: 14px;
-  font-weight: 500;
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #1976d2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
 
-  &--green {
-    background: #e8f5e8;
-    color: #2e7d32;
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
   }
-
-  &--gray {
-    background: #f5f5f5;
-    color: #666;
+  100% {
+    transform: rotate(360deg);
   }
 }
 
@@ -196,16 +164,35 @@ import DefaultLayout from '@/layouts/DefaultLayout.vue'
   cursor: pointer;
   transition: background-color 0.2s;
 
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
   &--primary {
     background: #1976d2;
     color: white;
 
-    &:hover {
+    &:hover:not(:disabled) {
       background: #1565c0;
     }
 
-    &:active {
+    &:active:not(:disabled) {
       background: #0d47a1;
+    }
+  }
+
+  &--secondary {
+    background: #f5f5f5;
+    color: #333;
+    border: 1px solid #e0e0e0;
+
+    &:hover:not(:disabled) {
+      background: #eeeeee;
+    }
+
+    &:active:not(:disabled) {
+      background: #e0e0e0;
     }
   }
 }
