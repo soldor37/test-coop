@@ -1,3 +1,43 @@
+<script setup lang="ts">
+import { useSelectLogic, type SelectOption } from '@/composables/useBaseSelect'
+
+interface Props {
+  label?: string
+  placeholder?: string
+  disabled?: boolean
+  required?: boolean
+  errorMessage?: string
+  options: SelectOption[]
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  modelValue: () => [],
+  disabled: false,
+  required: false,
+  placeholder: 'Выберите опции...',
+})
+
+const modelValue = defineModel<string[] | null | undefined>('modelValue')
+
+const {
+  isOpen,
+  hasError,
+  selectedOptions,
+  isSelected,
+  toggleDropdown,
+  toggleOption,
+  removeOption,
+} = useSelectLogic({
+  multiple: true,
+  disabled: props.disabled,
+  errorMessage: props.errorMessage,
+  options: props.options,
+  modelValue: () => modelValue.value || [],
+  onUpdateModelValue: (value) => {
+    modelValue.value = value as string[] | null | undefined
+  },
+})
+</script>
 <template>
   <div class="base-multiselect">
     <label v-if="label" class="base-multiselect__label">
@@ -11,14 +51,11 @@
         {
           'base-multiselect__wrapper--open': isOpen,
           'base-multiselect__wrapper--error': hasError,
-          'base-multiselect__wrapper--disabled': disabled
-        }
+          'base-multiselect__wrapper--disabled': disabled,
+        },
       ]"
     >
-      <div
-        class="base-multiselect__control"
-        @click="toggleDropdown"
-      >
+      <div class="base-multiselect__control" @click="toggleDropdown">
         <div class="base-multiselect__value">
           <div v-if="selectedOptions.length === 0" class="base-multiselect__placeholder">
             {{ placeholder }}
@@ -42,7 +79,13 @@
         </div>
         <div class="base-multiselect__arrow">
           <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
-            <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path
+              d="M1 1L6 6L11 1"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
           </svg>
         </div>
       </div>
@@ -54,14 +97,26 @@
           :class="[
             'base-multiselect__option',
             {
-              'base-multiselect__option--selected': isSelected(option.value)
-            }
+              'base-multiselect__option--selected': isSelected(option.value),
+            },
           ]"
           @click="toggleOption(option.value)"
         >
           <div class="base-multiselect__checkbox">
-            <svg v-if="isSelected(option.value)" width="12" height="10" viewBox="0 0 12 10" fill="none">
-              <path d="M1 5L4 8L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg
+              v-if="isSelected(option.value)"
+              width="12"
+              height="10"
+              viewBox="0 0 12 10"
+              fill="none"
+            >
+              <path
+                d="M1 5L4 8L11 1"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
             </svg>
           </div>
           {{ option.label }}
@@ -74,93 +129,8 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue';
-
-interface Option {
-  value: string;
-  label: string;
-}
-
-interface Props {
-  modelValue: string[];
-  label?: string;
-  placeholder?: string;
-  disabled?: boolean;
-  required?: boolean;
-  errorMessage?: string;
-  options: Option[];
-}
-
-interface Emits {
-  (e: 'update:modelValue', value: string[]): void;
-}
-
-const props = withDefaults(defineProps<Props>(), {
-  modelValue: () => [],
-  disabled: false,
-  required: false,
-  placeholder: 'Выберите опции...'
-});
-
-const emit = defineEmits<Emits>();
-
-const isOpen = ref(false);
-
-const hasError = computed(() => {
-  return Boolean(props.errorMessage);
-});
-
-const selectedOptions = computed(() => {
-  return props.options.filter(option => props.modelValue.includes(option.value));
-});
-
-const isSelected = (value: string): boolean => {
-  return props.modelValue.includes(value);
-};
-
-const toggleDropdown = () => {
-  if (!props.disabled) {
-    isOpen.value = !isOpen.value;
-  }
-};
-
-const toggleOption = (value: string) => {
-  const newValue = [...props.modelValue];
-  const index = newValue.indexOf(value);
-
-  if (index > -1) {
-    newValue.splice(index, 1);
-  } else {
-    newValue.push(value);
-  }
-
-  emit('update:modelValue', newValue);
-};
-
-const removeOption = (value: string) => {
-  const newValue = props.modelValue.filter(v => v !== value);
-  emit('update:modelValue', newValue);
-};
-
-const closeDropdown = (event: Event) => {
-  const target = event.target as Element;
-  if (!target.closest('.base-multiselect__wrapper')) {
-    isOpen.value = false;
-  }
-};
-
-onMounted(() => {
-  document.addEventListener('click', closeDropdown);
-});
-
-onUnmounted(() => {
-  document.removeEventListener('click', closeDropdown);
-});
-</script>
-
 <style lang="scss" scoped>
+@import '@/assets/styles/variables.scss';
 .base-multiselect {
   position: relative;
   margin-bottom: 16px;
@@ -169,12 +139,12 @@ onUnmounted(() => {
     display: block;
     font-size: 14px;
     font-weight: 500;
-    color: #333;
+    color: $text-primary;
     margin-bottom: 8px;
   }
 
   &__required {
-    color: #e53e3e;
+    color: $error-color;
   }
 
   &__wrapper {
@@ -191,19 +161,21 @@ onUnmounted(() => {
     align-items: center;
     min-height: 48px;
     padding: 8px 40px 8px 12px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid $border-color;
     border-radius: 6px;
-    background: white;
+    background: $background-white;
     cursor: pointer;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
 
     .base-multiselect__wrapper--open & {
-      border-color: #1976d2;
-      box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px $shadow-focus;
     }
 
     .base-multiselect__wrapper--error & {
-      border-color: #e53e3e;
+      border-color: $error-color;
 
       &:focus {
         box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
@@ -211,7 +183,7 @@ onUnmounted(() => {
     }
 
     .base-multiselect__wrapper--disabled & {
-      background: #f5f5f5;
+      background: $background-light;
       cursor: not-allowed;
     }
   }
@@ -222,7 +194,7 @@ onUnmounted(() => {
   }
 
   &__placeholder {
-    color: #999;
+    color: $text-muted;
     font-size: 16px;
   }
 
@@ -237,16 +209,16 @@ onUnmounted(() => {
     align-items: center;
     gap: 4px;
     padding: 4px 8px;
-    background: #f0f0f0;
+    background: $background-disabled;
     border-radius: 4px;
     font-size: 14px;
-    color: #333;
+    color: $text-primary;
   }
 
   &__tag-remove {
     background: none;
     border: none;
-    color: #666;
+    color: $text-secondary;
     cursor: pointer;
     font-size: 16px;
     line-height: 1;
@@ -254,7 +226,7 @@ onUnmounted(() => {
     margin: 0;
 
     &:hover {
-      color: #e53e3e;
+      color: $error-color;
     }
   }
 
@@ -264,7 +236,7 @@ onUnmounted(() => {
     top: 50%;
     transform: translateY(-50%);
     pointer-events: none;
-    color: #666;
+    color: $text-secondary;
     transition: transform 0.2s;
 
     .base-multiselect__wrapper--open & {
@@ -277,8 +249,8 @@ onUnmounted(() => {
     top: 100%;
     left: 0;
     right: 0;
-    background: white;
-    border: 1px solid #e0e0e0;
+    background: $background-white;
+    border: 1px solid $border-color;
     border-radius: 6px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     z-index: 1000;
@@ -295,15 +267,15 @@ onUnmounted(() => {
     transition: background-color 0.2s;
 
     &:hover {
-      background: #f5f5f5;
+      background: $background-light;
     }
 
     &--selected {
-      background: #e3f2fd;
-      color: #1976d2;
+      background: $background-info;
+      color: $primary-color;
 
       &:hover {
-        background: #bbdefb;
+        background: $background-info-hover;
       }
     }
   }
@@ -311,7 +283,7 @@ onUnmounted(() => {
   &__checkbox {
     width: 16px;
     height: 16px;
-    border: 2px solid #e0e0e0;
+    border: 2px solid $border-color;
     border-radius: 3px;
     display: flex;
     align-items: center;
@@ -319,9 +291,9 @@ onUnmounted(() => {
     transition: all 0.2s;
 
     .base-multiselect__option--selected & {
-      background: #1976d2;
-      border-color: #1976d2;
-      color: white;
+      background: $primary-color;
+      border-color: $primary-color;
+      color: $background-white;
     }
 
     svg {
@@ -332,7 +304,7 @@ onUnmounted(() => {
 
   &__error {
     font-size: 14px;
-    color: #e53e3e;
+    color: $error-color;
     margin-top: 4px;
   }
 }

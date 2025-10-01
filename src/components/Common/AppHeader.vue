@@ -25,12 +25,13 @@
 </template>
 
 <style lang="scss" scoped>
+@import '@/assets/styles/variables.scss';
 .app-header {
-  background: #fff;
-  border-bottom: 1px solid #e0e0e0;
+  background: $background-white;
+  border-bottom: 1px solid $border-color;
   padding: 12px 40px;
   position: relative;
-  box-shadow: 0px 2px 8px 0px #0000000A;
+  box-shadow: 0px 2px 8px 0px $shadow-light;
   border-radius: 0 0 8px 8px;
   &__content {
     margin: 0 auto;
@@ -48,7 +49,7 @@
   &__title {
     font-size: 24px;
     font-weight: 600;
-    color: #333;
+    color: $text-primary;
     margin: 0;
   }
 }
@@ -69,13 +70,13 @@
   &__name {
     font-size: 14px;
     font-weight: 500;
-    color: #333;
+    color: $text-primary;
     margin-bottom: 2px;
   }
 
   &__role {
     font-size: 12px;
-    color: #666;
+    color: $text-secondary;
   }
 }
 
@@ -83,7 +84,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #f5f5f5;
+  background: $background-light;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -92,7 +93,7 @@
   transition: background-color 0.2s;
 
   &:hover {
-    background: #e0e0e0;
+    background: $border-color;
   }
 }
 </style>

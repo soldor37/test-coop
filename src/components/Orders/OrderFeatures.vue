@@ -16,25 +16,23 @@ interface Props {
 
 defineProps<Props>()
 
+const FEATURE_TAG_CLASSES = {
+  Аванс: 'tag--green',
+  Дизайн: 'tag--gray',
+  B2B: 'tag--gray',
+} as const
+
 const getTagClass = (feature: string): string => {
-  switch (feature) {
-    case 'Аванс':
-      return 'tag--green'
-    case 'Дизайн':
-      return 'tag--gray'
-    case 'B2B':
-      return 'tag--gray'
-    default:
-      return 'tag--gray'
-  }
+  return FEATURE_TAG_CLASSES[feature as keyof typeof FEATURE_TAG_CLASSES] || 'tag--gray'
 }
 </script>
 
 <style lang="scss" scoped>
+@import '@/assets/styles/variables.scss';
 .order-features {
   &__text {
     font-size: 16px;
-    color: #666;
+    color: $text-secondary;
     margin: 0 0 12px 0;
   }
 
@@ -46,7 +44,7 @@ const getTagClass = (feature: string): string => {
 
   &__empty {
     font-size: 16px;
-    color: #999;
+    color: $text-muted;
     font-style: italic;
     margin: 0;
   }
@@ -59,13 +57,13 @@ const getTagClass = (feature: string): string => {
   font-weight: 500;
 
   &--green {
-    background: #e8f5e8;
-    color: #2e7d32;
+    background: $background-success;
+    color: $success-color;
   }
 
   &--gray {
-    background: #f5f5f5;
-    color: #666;
+    background: $background-light;
+    color: $text-secondary;
   }
 }
 </style>

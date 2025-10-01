@@ -1,27 +1,41 @@
-# .
+В целях экономии времени использована модульная архитектура вместо FSD.
+Задание объемное и его можно еще долго делать:
 
-This template should help get you started developing with Vue 3 in Vite.
+- продолжать развивать UI компоненты и приводить их стилизацию ближе к дизайн-макетам
+- добиваться pixel-perfect верстки
+- сделать BaseFormComponent обертку для единого стиля и анимации компонентов формы
+- Css переменные через циклы в scss закинуть в :root и обращаться через var('--var-name')
+- отдельный BaseApiHandler класс для работы с апи через методы с поддержкой generics
 
-## Recommended IDE Setup
+Тестовое задание:
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Разработать интерфейсную форму детального описания заказа с поддержкой двух режимов:
+Просмотр
+Редактирование
+Кандидат самостоятельно принимает архитектурные решения: какие компоненты выделять, как организовать состояние и структуру данных.
 
-## Recommended Browser Setup
+Технические требования
+Использовать Vue 3 и Composition API и TypeScript.
+Реализовать переключение между режимами редактирования и просмотра.
+Реализовать валидацию обязательных полей.
+Работа с состоянием:
+Отмена редактирования должна сбрасывать несохранённые данные.
+Опционально:
+Сверстать максимально приближено к макету вплоть до Pixel Perfect.
+Организовать сохранение данных между перезагрузками через LocalStorage или CacheStorage.
+Дополнительная валидация полей, кроме обязательности. Например, вес не больше 10000, название заказа не должно превышать 100 символов.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+Критерии оценки
+Консистентность кода
+Понятные сообщения коммитов
+Корректная логика переключения режимов и работы с данными.
+Чистая структура и архитектура компонентов.
+Грамотная работа с состоянием, минимизация лишних обновлений.
+Качество верстки и использования сеток или флексов.
+Читаемость, чистота и предсказуемость кода.
 
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
+Срок выполнения
+2–3 дня. Допускается частично выполненное задание с пояснением, что ещё планировалось реализовать.
 
 ## Project Setup
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useOrdersStore } from '@/stores/orders'
 import type { OrderFormData } from '@/composables/useOrderValidation'
 import BaseInput from '@/components/Common/BaseInput.vue'
@@ -13,7 +13,7 @@ const ordersStore = useOrdersStore()
 const validationErrors = computed(() => ordersStore.validationErrors)
 
 // Реактивные данные формы
-const formData = reactive<OrderFormData>({
+const formData = ref<OrderFormData>({
   title: '',
   city: '',
   deadline: '',
@@ -29,7 +29,7 @@ watch(
   () => ordersStore.currentOrder,
   (order) => {
     if (order) {
-      Object.assign(formData, ordersStore.getFormData())
+      formData.value = ordersStore.getFormData()
     }
   },
   { immediate: true, deep: true },
@@ -65,10 +65,12 @@ const featuresOptions = [
 // Методы
 const updateField = (
   field: keyof OrderFormData,
-  value: string | number | boolean | null | string[],
+  value: string | number | boolean | null | string[] | undefined,
 ) => {
-  ;(formData as Record<string, unknown>)[field] = value
-  ordersStore.updateOrderField(field, value)
+  if (value !== undefined) {
+    formData.value[field] = value
+    ordersStore.updateOrderField(field, value)
+  }
 }
 
 const handleSubmit = async () => {
@@ -180,6 +182,7 @@ const handleSubmit = async () => {
 </template>
 
 <style lang="scss" scoped>
+@import '@/assets/styles/variables.scss';
 .order-form {
   &__grid {
     display: grid;
@@ -202,7 +205,7 @@ const handleSubmit = async () => {
     display: block;
     font-size: 14px;
     font-weight: 500;
-    color: #333;
+    color: $text-primary;
     margin-bottom: 8px;
   }
 }

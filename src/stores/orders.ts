@@ -4,6 +4,7 @@ import { MockApi, type Order } from '@/api/mockApiOrders'
 import { useOrderValidation, type OrderFormData } from '@/composables/useOrderValidation'
 
 const ORDER_STORAGE_PREFIX = 'order_'
+const ADVANCE_FEATURE = 'Аванс'
 
 export const useOrdersStore = defineStore('orders', () => {
   const validation = useOrderValidation()
@@ -179,7 +180,7 @@ export const useOrdersStore = defineStore('orders', () => {
   const getAllFeatures = computed<string[]>(() => {
     if (!currentOrder.value) return [];
 
-    return [ ...(currentOrder.value.isAdvance ? ['Аванс'] : []), ...currentOrder.value.features];
+    return [ ...(currentOrder.value.isAdvance ? [ADVANCE_FEATURE] : []), ...currentOrder.value.features];
   });
 
   const getSelectableFeatures = (): string[] => {

@@ -1,3 +1,31 @@
+<script setup lang="ts">
+import { useSelectLogic, type SelectOption } from '@/composables/useBaseSelect'
+
+interface Props {
+  label?: string
+  placeholder?: string
+  disabled?: boolean
+  required?: boolean
+  errorMessage?: string
+  options: SelectOption[]
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  disabled: false,
+  required: false,
+})
+
+const modelValue = defineModel<string | number | null>('modelValue')
+
+const { selectId, hasError, handleSingleChange, handleBlur, handleFocus } = useSelectLogic({
+  multiple: false,
+  disabled: props.disabled,
+  errorMessage: props.errorMessage,
+  options: props.options,
+  modelValue: () => modelValue.value || null,
+  onUpdateModelValue: (value) => (modelValue.value = value as string | number | null),
+})
+</script>
 <template>
   <div class="base-select">
     <label v-if="label" :for="selectId" class="base-select__label">
@@ -13,25 +41,27 @@
           'base-select__field',
           {
             'base-select__field--error': hasError,
-            'base-select__field--disabled': disabled
-          }
+            'base-select__field--disabled': disabled,
+          },
         ]"
-        @change="handleChange"
+        @change="handleSingleChange"
         @blur="handleBlur"
         @focus="handleFocus"
       >
         <option v-if="placeholder" value="" disabled>{{ placeholder }}</option>
-        <option
-          v-for="option in options"
-          :key="option.value"
-          :value="option.value"
-        >
+        <option v-for="option in options" :key="option.value" :value="option.value">
           {{ option.label }}
         </option>
       </select>
       <div class="base-select__icon">
         <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
-          <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path
+            d="M1 1L6 6L11 1"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
         </svg>
       </div>
     </div>
@@ -40,59 +70,8 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { computed } from 'vue';
-interface Option {
-  value: string | number;
-  label: string;
-}
-
-interface Props {
-  modelValue?: string | number | null;
-  label?: string;
-  placeholder?: string;
-  disabled?: boolean;
-  required?: boolean;
-  errorMessage?: string;
-  options: Option[];
-}
-
-interface Emits {
-  (e: 'update:modelValue', value: string | number | null): void;
-  (e: 'blur'): void;
-  (e: 'focus'): void;
-}
-
-const props = withDefaults(defineProps<Props>(), {
-  modelValue: '',
-  disabled: false,
-  required: false
-});
-
-const emit = defineEmits<Emits>();
-
-const selectId = `select-${Math.random().toString(36).substr(2, 9)}`;
-
-const hasError = computed(() => {
-  return Boolean(props.errorMessage);
-});
-
-const handleChange = (event: Event) => {
-  const target = event.target as HTMLSelectElement;
-  emit('update:modelValue', target.value);
-};
-
-const handleBlur = () => {
-  emit('blur');
-};
-
-const handleFocus = () => {
-  emit('focus');
-};
-</script>
-
 <style lang="scss" scoped>
+@import '@/assets/styles/variables.scss';
 .base-select {
   margin-bottom: 16px;
 
@@ -100,12 +79,12 @@ const handleFocus = () => {
     display: block;
     font-size: 14px;
     font-weight: 500;
-    color: #333;
+    color: $text-primary;
     margin-bottom: 8px;
   }
 
   &__required {
-    color: #e53e3e;
+    color: $error-color;
   }
 
   &__wrapper {
@@ -115,33 +94,35 @@ const handleFocus = () => {
   &__field {
     width: 100%;
     padding: 12px 40px 12px 16px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid $border-color;
     border-radius: 6px;
     font-size: 16px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    background: white;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+    background: $background-white;
     appearance: none;
     cursor: pointer;
 
     &:focus {
       outline: none;
-      border-color: #1976d2;
-      box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px $shadow-focus;
     }
 
     &--error {
-      border-color: #e53e3e;
+      border-color: $error-color;
 
       &:focus {
-        border-color: #e53e3e;
+        border-color: $error-color;
         box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
       }
     }
 
     &--disabled {
-      background: #f5f5f5;
+      background: $background-light;
       cursor: not-allowed;
-      color: #999;
+      color: $text-muted;
     }
   }
 
@@ -151,12 +132,12 @@ const handleFocus = () => {
     top: 50%;
     transform: translateY(-50%);
     pointer-events: none;
-    color: #666;
+    color: $text-secondary;
   }
 
   &__error {
     font-size: 14px;
-    color: #e53e3e;
+    color: $error-color;
     margin-top: 4px;
   }
 }

@@ -27,6 +27,25 @@ const formatDate = (dateString: string): string => {
     year: 'numeric',
   })
 }
+
+const orderDetails = computed(() => [
+  {
+    label: 'Дедлайн',
+    value: formatDate(props.order.deadline),
+  },
+  {
+    label: 'Город',
+    value: props.order.city,
+  },
+  {
+    label: 'Вид оплаты',
+    value: props.order.paymentType,
+  },
+  {
+    label: 'Вес',
+    value: `${props.order.weight} кг`,
+  },
+])
 </script>
 
 <template>
@@ -40,21 +59,13 @@ const formatDate = (dateString: string): string => {
 
     <!-- Детали заказа -->
     <div class="order-view-content__details">
-      <div class="order-view-content__detail-item">
-        <span class="order-view-content__detail-label">Дедлайн</span>
-        <span class="order-view-content__detail-value">{{ formatDate(order.deadline) }}</span>
-      </div>
-      <div class="order-view-content__detail-item">
-        <span class="order-view-content__detail-label">Город</span>
-        <span class="order-view-content__detail-value">{{ order.city }}</span>
-      </div>
-      <div class="order-view-content__detail-item">
-        <span class="order-view-content__detail-label">Вид оплаты</span>
-        <span class="order-view-content__detail-value">{{ order.paymentType }}</span>
-      </div>
-      <div class="order-view-content__detail-item">
-        <span class="order-view-content__detail-label">Вес</span>
-        <span class="order-view-content__detail-value">{{ order.weight }} кг</span>
+      <div
+        v-for="detail in orderDetails"
+        :key="detail.label"
+        class="order-view-content__detail-item"
+      >
+        <span class="order-view-content__detail-label">{{ detail.label }}</span>
+        <span class="order-view-content__detail-value">{{ detail.value }}</span>
       </div>
     </div>
 
@@ -76,6 +87,7 @@ const formatDate = (dateString: string): string => {
 </template>
 
 <style lang="scss" scoped>
+@import '@/assets/styles/variables.scss';
 .order-view-content {
   display: flex;
   flex-direction: column;
@@ -106,13 +118,13 @@ const formatDate = (dateString: string): string => {
 
   &__detail-label {
     font-size: 16px;
-    color: #2f333f;
+    color: $text-strong-1;
     font-weight: 400;
   }
 
   &__detail-value {
     font-size: 16px;
-    color: #2f333f;
+    color: $text-strong-2;
     font-weight: 600;
   }
 
@@ -122,7 +134,7 @@ const formatDate = (dateString: string): string => {
     font-size: 20px;
     line-height: 140%;
     letter-spacing: 0%;
-    color: #16181e;
+    color: $text-strong-1;
     margin: 0;
     height: 28px;
     @media (max-width: 768px) {
@@ -138,21 +150,21 @@ const formatDate = (dateString: string): string => {
     font-size: 16px;
     font-weight: 400;
     margin: 0 0 4px 0;
-    color: #2f333f;
+    color: $text-strong-2;
   }
 
   &__description-text {
     font-size: 14px;
     font-weight: 500;
     line-height: 1.6;
-    color: #2f333f;
+    color: $text-strong-2;
     margin: 0;
   }
 
   &__read-more {
     background: none;
     border: none;
-    color: #1976d2;
+    color: $primary-color;
     text-decoration: none;
     font-weight: 500;
     cursor: pointer;
@@ -162,7 +174,7 @@ const formatDate = (dateString: string): string => {
     transition: color 0.2s;
 
     &:hover {
-      color: #1565c0;
+      color: $primary-hover;
       text-decoration: underline;
     }
   }

@@ -171,7 +171,7 @@ const handleSaveOrder = async () => {
   width: 40px;
   height: 40px;
   border: 3px solid #f3f3f3;
-  border-top: 3px solid #1976d2;
+  border-top: 3px solid #1928f0;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -200,7 +200,7 @@ const handleSaveOrder = async () => {
   }
 
   &--primary {
-    background: #1976d2;
+    background: #1928f0;
     color: white;
 
     &:hover:not(:disabled) {
