@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import type { Order } from '@/api/mockApi'
+import type { Order } from '@/api/mockApiOrders'
 import OrderFeatures from '@/components/Orders/OrderFeatures.vue'
 
 interface Props {

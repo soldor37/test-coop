@@ -40,7 +40,6 @@ const error = computed(() => ordersStore.error)
   &__title {
     font-size: 28px;
     font-weight: 600;
-    margin: 0 0 16px 0;
     color: #333;
 
     @media (max-width: 768px) {
@@ -56,7 +55,6 @@ const error = computed(() => ordersStore.error)
     background: #fff3cd;
     border: 1px solid #ffeaa7;
     border-radius: 6px;
-    margin-bottom: 16px;
   }
 
   &__warning-icon {

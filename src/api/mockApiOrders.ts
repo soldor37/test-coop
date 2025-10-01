@@ -1,4 +1,3 @@
-// Мок API для работы с заказами
 export interface Order {
   id: string;
   title: string;
@@ -39,14 +38,14 @@ const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 export class MockApi {
   static async getOrderById(id: string): Promise<Order | null> {
-    await delay(300); // Имитация запроса к серверу
+    await delay(300);
 
     const order = mockOrders.find(order => order.id === id);
     if (!order) {
       throw new Error(`Заказ с ID ${id} не найден`);
     }
 
-    return { ...order }; // Возвращаем копию
+    return { ...order };
   }
 
   static async updateOrder(id: string, updates: Partial<Order>): Promise<Order> {
