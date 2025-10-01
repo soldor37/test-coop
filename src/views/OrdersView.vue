@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, watch, computed } from 'vue'
 import { useRoute } from 'vue-router'
-import DefaultLayout from '@/layouts/DefaultLayout.vue'
+import { useUrlSearchParams } from '@vueuse/core'
 import OrderHeader from '@/components/Orders/OrderHeader.vue'
 import OrderForm from '@/components/Orders/OrderForm.vue'
 import OrderView from '@/components/Orders/OrderView.vue'
@@ -10,9 +10,41 @@ import { useOrdersStore } from '@/stores/orders'
 const route = useRoute()
 const ordersStore = useOrdersStore()
 
+const params = useUrlSearchParams('history')
+
+const isEditModeQuery = computed({
+  get: () => params.edit === 'true',
+  set: (value: boolean) => {
+    if (value) {
+      params.edit = 'true'
+    } else {
+      delete params.edit
+    }
+  },
+})
+
 onMounted(async () => {
-  const orderId = (route.params.id as string) || '1' // По умолчанию загружаем заказ с ID 1
+  const orderId = (route.params.id as string) || '1'
   await ordersStore.fetchOrder(orderId)
+
+  if (isEditModeQuery.value && !ordersStore.isEditMode) {
+    ordersStore.startEdit()
+  }
+})
+
+watch(
+  () => ordersStore.isEditMode,
+  (isEditMode) => {
+    isEditModeQuery.value = isEditMode
+  },
+)
+
+watch(isEditModeQuery, (isEditMode) => {
+  if (isEditMode && !ordersStore.isEditMode) {
+    ordersStore.startEdit()
+  } else if (!isEditMode && ordersStore.isEditMode) {
+    ordersStore.cancelEdit()
+  }
 })
 
 const handleStartEdit = () => {
@@ -33,58 +65,56 @@ const handleSaveOrder = async () => {
 </script>
 
 <template>
-  <DefaultLayout>
-    <div class="order-view">
-      <OrderHeader />
-      <div class="order-view__container">
-        <div v-if="ordersStore.isLoading" class="order-view__loading">
-          <div class="loading-spinner"></div>
-          <p>Загрузка заказа...</p>
-        </div>
+  <div class="order-view">
+    <OrderHeader />
+    <div class="order-view__container">
+      <div v-if="ordersStore.isLoading" class="order-view__loading">
+        <div class="loading-spinner"></div>
+        <p>Загрузка заказа...</p>
+      </div>
 
-        <OrderForm v-else-if="ordersStore.currentOrder && ordersStore.isEditMode" />
+      <OrderForm v-else-if="ordersStore.currentOrder && ordersStore.isEditMode" />
 
-        <OrderView
-          v-else-if="ordersStore.currentOrder"
-          :order="ordersStore.currentOrder"
-          :features="ordersStore.getAllFeatures"
-        />
+      <OrderView
+        v-else-if="ordersStore.currentOrder"
+        :order="ordersStore.currentOrder"
+        :features="ordersStore.getAllFeatures"
+      />
 
-        <!-- Действия -->
-        <div v-if="ordersStore.currentOrder" class="order-view__actions">
-          <template v-if="!ordersStore.isEditMode">
-            <button type="button" class="btn btn--primary" @click="handleStartEdit">
-              Редактировать
-            </button>
-          </template>
-          <template v-else>
-            <button type="button" class="btn btn--secondary" @click="handleCancelEdit">
-              Отменить
-            </button>
-            <button
-              type="button"
-              class="btn btn--primary"
-              :disabled="!ordersStore.isFormValid || ordersStore.isLoading"
-              @click="handleSaveOrder"
-            >
-              {{ ordersStore.isLoading ? 'Сохранение...' : 'Сохранить' }}
-            </button>
-          </template>
-        </div>
-
-        <div v-else-if="ordersStore.error" class="order-view__error">
-          <h2>Ошибка загрузки заказа</h2>
-          <p>{{ ordersStore.error }}</p>
-          <button
-            class="btn btn--primary"
-            @click="ordersStore.fetchOrder((route.params.id as string) || '1')"
-          >
-            Попробовать снова
+      <!-- Действия -->
+      <div v-if="ordersStore.currentOrder" class="order-view__actions">
+        <template v-if="!ordersStore.isEditMode">
+          <button type="button" class="btn btn--primary" @click="handleStartEdit">
+            Редактировать
           </button>
-        </div>
+        </template>
+        <template v-else>
+          <button type="button" class="btn btn--secondary" @click="handleCancelEdit">
+            Отменить
+          </button>
+          <button
+            type="button"
+            class="btn btn--primary"
+            :disabled="!ordersStore.isFormValid || ordersStore.isLoading"
+            @click="handleSaveOrder"
+          >
+            {{ ordersStore.isLoading ? 'Сохранение...' : 'Сохранить' }}
+          </button>
+        </template>
+      </div>
+
+      <div v-else-if="ordersStore.error" class="order-view__error">
+        <h2>Ошибка загрузки заказа</h2>
+        <p>{{ ordersStore.error }}</p>
+        <button
+          class="btn btn--primary"
+          @click="ordersStore.fetchOrder((route.params.id as string) || '1')"
+        >
+          Попробовать снова
+        </button>
       </div>
     </div>
-  </DefaultLayout>
+  </div>
 </template>
 
 <style lang="scss" scoped>
