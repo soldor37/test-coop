@@ -28,11 +28,10 @@ const getTagClass = (feature: string): string => {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/variables.scss';
 .order-features {
   &__text {
     font-size: 16px;
-    color: $text-secondary;
+    color: var(--text-secondary);
     margin: 0 0 12px 0;
   }
 
@@ -44,7 +43,7 @@ const getTagClass = (feature: string): string => {
 
   &__empty {
     font-size: 16px;
-    color: $text-muted;
+    color: var(--text-secondary);
     font-style: italic;
     margin: 0;
   }
@@ -57,13 +56,13 @@ const getTagClass = (feature: string): string => {
   font-weight: 500;
 
   &--green {
-    background: $background-success;
-    color: $success-color;
+    background: var(--background-success);
+    color: var(--success-color);
   }
 
   &--gray {
-    background: $background-light;
-    color: $text-secondary;
+    background: var(--background-light);
+    color: var(--text-secondary);
   }
 }
 </style>

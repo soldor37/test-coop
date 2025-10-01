@@ -130,7 +130,6 @@ const {
   </div>
 </template>
 <style lang="scss" scoped>
-@import '@/assets/styles/variables.scss';
 .base-multiselect {
   position: relative;
   margin-bottom: 16px;
@@ -139,12 +138,12 @@ const {
     display: block;
     font-size: 14px;
     font-weight: 500;
-    color: $text-primary;
+    color: var(--text-primary);
     margin-bottom: 8px;
   }
 
   &__required {
-    color: $error-color;
+    color: var(--error-color);
   }
 
   &__wrapper {
@@ -161,21 +160,21 @@ const {
     align-items: center;
     min-height: 48px;
     padding: 8px 40px 8px 12px;
-    border: 1px solid $border-color;
+    border: 1px solid var(--border-color);
     border-radius: 6px;
-    background: $background-white;
+    background: var(--background-white);
     cursor: pointer;
     transition:
       border-color 0.2s,
       box-shadow 0.2s;
 
     .base-multiselect__wrapper--open & {
-      border-color: $primary-color;
-      box-shadow: 0 0 0 3px $shadow-focus;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px var(--shadow-focus);
     }
 
     .base-multiselect__wrapper--error & {
-      border-color: $error-color;
+      border-color: var(--error-color);
 
       &:focus {
         box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
@@ -183,7 +182,7 @@ const {
     }
 
     .base-multiselect__wrapper--disabled & {
-      background: $background-light;
+      background: var(--background-light);
       cursor: not-allowed;
     }
   }
@@ -194,7 +193,7 @@ const {
   }
 
   &__placeholder {
-    color: $text-muted;
+    color: var(--text-secondary);
     font-size: 16px;
   }
 
@@ -209,16 +208,16 @@ const {
     align-items: center;
     gap: 4px;
     padding: 4px 8px;
-    background: $background-disabled;
+    background: var(--background-disabled);
     border-radius: 4px;
     font-size: 14px;
-    color: $text-primary;
+    color: var(--text-primary);
   }
 
   &__tag-remove {
     background: none;
     border: none;
-    color: $text-secondary;
+    color: var(--text-secondary);
     cursor: pointer;
     font-size: 16px;
     line-height: 1;
@@ -226,7 +225,7 @@ const {
     margin: 0;
 
     &:hover {
-      color: $error-color;
+      color: var(--error-color);
     }
   }
 
@@ -236,7 +235,7 @@ const {
     top: 50%;
     transform: translateY(-50%);
     pointer-events: none;
-    color: $text-secondary;
+    color: var(--text-secondary);
     transition: transform 0.2s;
 
     .base-multiselect__wrapper--open & {
@@ -249,8 +248,8 @@ const {
     top: 100%;
     left: 0;
     right: 0;
-    background: $background-white;
-    border: 1px solid $border-color;
+    background: var(--background-white);
+    border: 1px solid var(--border-color);
     border-radius: 6px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     z-index: 1000;
@@ -267,15 +266,15 @@ const {
     transition: background-color 0.2s;
 
     &:hover {
-      background: $background-light;
+      background: var(--background-light);
     }
 
     &--selected {
-      background: $background-info;
-      color: $primary-color;
+      background: var(--background-info);
+      color: var(--primary-color);
 
       &:hover {
-        background: $background-info-hover;
+        background: var(--background-info)-hover;
       }
     }
   }
@@ -283,7 +282,7 @@ const {
   &__checkbox {
     width: 16px;
     height: 16px;
-    border: 2px solid $border-color;
+    border: 2px solid var(--border-color);
     border-radius: 3px;
     display: flex;
     align-items: center;
@@ -291,9 +290,9 @@ const {
     transition: all 0.2s;
 
     .base-multiselect__option--selected & {
-      background: $primary-color;
-      border-color: $primary-color;
-      color: $background-white;
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: var(--background-white);
     }
 
     svg {
@@ -304,7 +303,7 @@ const {
 
   &__error {
     font-size: 14px;
-    color: $error-color;
+    color: var(--error-color);
     margin-top: 4px;
   }
 }

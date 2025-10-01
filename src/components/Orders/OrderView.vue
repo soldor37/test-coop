@@ -87,7 +87,6 @@ const orderDetails = computed(() => [
 </template>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/variables.scss';
 .order-view-content {
   display: flex;
   flex-direction: column;
@@ -118,13 +117,13 @@ const orderDetails = computed(() => [
 
   &__detail-label {
     font-size: 16px;
-    color: $text-strong-1;
+    color: var(--text-strong-1);
     font-weight: 400;
   }
 
   &__detail-value {
     font-size: 16px;
-    color: $text-strong-2;
+    color: var(--text-strong-2);
     font-weight: 600;
   }
 
@@ -134,7 +133,7 @@ const orderDetails = computed(() => [
     font-size: 20px;
     line-height: 140%;
     letter-spacing: 0%;
-    color: $text-strong-1;
+    color: var(--text-primary);
     margin: 0;
     height: 28px;
     @media (max-width: 768px) {
@@ -150,21 +149,21 @@ const orderDetails = computed(() => [
     font-size: 16px;
     font-weight: 400;
     margin: 0 0 4px 0;
-    color: $text-strong-2;
+    color: var(--text-strong-2);
   }
 
   &__description-text {
     font-size: 14px;
     font-weight: 500;
     line-height: 1.6;
-    color: $text-strong-2;
+    color: var(--text-strong-2);
     margin: 0;
   }
 
   &__read-more {
     background: none;
     border: none;
-    color: $primary-color;
+    color: var(--primary-color);
     text-decoration: none;
     font-weight: 500;
     cursor: pointer;
@@ -174,7 +173,7 @@ const orderDetails = computed(() => [
     transition: color 0.2s;
 
     &:hover {
-      color: $primary-hover;
+      color: var(--primary-hover);
       text-decoration: underline;
     }
   }

@@ -71,7 +71,6 @@ const { selectId, hasError, handleSingleChange, handleBlur, handleFocus } = useS
   </div>
 </template>
 <style lang="scss" scoped>
-@import '@/assets/styles/variables.scss';
 .base-select {
   margin-bottom: 16px;
 
@@ -79,12 +78,12 @@ const { selectId, hasError, handleSingleChange, handleBlur, handleFocus } = useS
     display: block;
     font-size: 14px;
     font-weight: 500;
-    color: $text-primary;
+    color: var(--text-primary);
     margin-bottom: 8px;
   }
 
   &__required {
-    color: $error-color;
+    color: var(--error-color);
   }
 
   &__wrapper {
@@ -94,35 +93,35 @@ const { selectId, hasError, handleSingleChange, handleBlur, handleFocus } = useS
   &__field {
     width: 100%;
     padding: 12px 40px 12px 16px;
-    border: 1px solid $border-color;
+    border: 1px solid var(--border-color);
     border-radius: 6px;
     font-size: 16px;
     transition:
       border-color 0.2s,
       box-shadow 0.2s;
-    background: $background-white;
+    background: var(--background-white);
     appearance: none;
     cursor: pointer;
 
     &:focus {
       outline: none;
-      border-color: $primary-color;
-      box-shadow: 0 0 0 3px $shadow-focus;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px var(--shadow-focus);
     }
 
     &--error {
-      border-color: $error-color;
+      border-color: var(--error-color);
 
       &:focus {
-        border-color: $error-color;
+        border-color: var(--error-color);
         box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
       }
     }
 
     &--disabled {
-      background: $background-light;
+      background: var(--background-light);
       cursor: not-allowed;
-      color: $text-muted;
+      color: var(--text-secondary);
     }
   }
 
@@ -132,12 +131,12 @@ const { selectId, hasError, handleSingleChange, handleBlur, handleFocus } = useS
     top: 50%;
     transform: translateY(-50%);
     pointer-events: none;
-    color: $text-secondary;
+    color: var(--text-secondary);
   }
 
   &__error {
     font-size: 14px;
-    color: $error-color;
+    color: var(--error-color);
     margin-top: 4px;
   }
 }

@@ -182,7 +182,6 @@ const handleSubmit = async () => {
 </template>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/variables.scss';
 .order-form {
   &__grid {
     display: grid;
@@ -205,7 +204,7 @@ const handleSubmit = async () => {
     display: block;
     font-size: 14px;
     font-weight: 500;
-    color: $text-primary;
+    color: var(--text-primary);
     margin-bottom: 8px;
   }
 }

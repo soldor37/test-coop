@@ -30,7 +30,6 @@ const error = computed(() => ordersStore.error)
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/variables.scss';
 .order-header {
   &__title-container {
     display: flex;
@@ -41,7 +40,7 @@ const error = computed(() => ordersStore.error)
   &__title {
     font-size: 20px;
     font-weight: 600;
-    color: $text-primary;
+    color: var(--text-primary);
 
     @media (max-width: 768px) {
       font-size: 18px;
@@ -53,8 +52,8 @@ const error = computed(() => ordersStore.error)
     align-items: center;
     gap: 8px;
     padding: 12px 16px;
-    background: $background-warning;
-    border: 1px solid $border-warning;
+    background: var(--background-warning);
+    border: 1px solid var(--border-warning);
     border-radius: 6px;
   }
 
@@ -64,7 +63,7 @@ const error = computed(() => ordersStore.error)
 
   &__warning-text {
     font-size: 14px;
-    color: $warning-color;
+    color: var(--warning-color);
     font-weight: 500;
   }
 
@@ -73,8 +72,8 @@ const error = computed(() => ordersStore.error)
     align-items: center;
     gap: 8px;
     padding: 12px 16px;
-    background: $background-error;
-    border: 1px solid $border-error;
+    background: var(--background-error);
+    border: 1px solid var(--border-error);
     border-radius: 6px;
     margin-bottom: 16px;
   }
@@ -85,7 +84,7 @@ const error = computed(() => ordersStore.error)
 
   &__error-text {
     font-size: 14px;
-    color: $error-color;
+    color: var(--error-color);
     font-weight: 500;
   }
 }

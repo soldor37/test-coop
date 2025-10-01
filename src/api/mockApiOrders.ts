@@ -60,7 +60,7 @@ export class MockApi {
       ...mockOrders[orderIndex],
       ...updates,
       updatedAt: new Date().toISOString()
-    };
+    } as Order;
 
     mockOrders[orderIndex] = updatedOrder;
     return { ...updatedOrder };

@@ -1,3 +1,6 @@
+<script setup lang="ts">
+import AppHeader from '@/components/Common/AppHeader.vue'
+</script>
 <template>
   <div class="default-layout">
     <main class="default-layout__main">
@@ -10,11 +13,6 @@
     </main>
   </div>
 </template>
-
-<script setup lang="ts">
-import AppHeader from '@/components/Common/AppHeader.vue'
-</script>
-
 <style lang="scss" scoped>
 .default-layout {
   min-height: 100vh;

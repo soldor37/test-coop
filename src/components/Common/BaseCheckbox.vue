@@ -36,7 +36,6 @@ const handleChange = (event: Event) => {
 </template>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/variables.scss';
 .base-checkbox {
   margin-bottom: 16px;
 
@@ -45,7 +44,7 @@ const handleChange = (event: Event) => {
     align-items: center;
     cursor: pointer;
     font-size: 16px;
-    color: $text-primary;
+    color: var(--text-primary);
     user-select: none;
   }
 
@@ -56,8 +55,8 @@ const handleChange = (event: Event) => {
     height: 0;
 
     &:checked + .base-checkbox__checkmark {
-      background-color: $primary-color;
-      border-color: $primary-color;
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
 
       &::after {
         display: block;
@@ -65,17 +64,17 @@ const handleChange = (event: Event) => {
     }
 
     &:focus + .base-checkbox__checkmark {
-      box-shadow: 0 0 0 3px $shadow-focus;
+      box-shadow: 0 0 0 3px var(--shadow-focus);
     }
 
     &:disabled + .base-checkbox__checkmark {
-      background-color: $background-light;
-      border-color: $border-color;
+      background-color: var(--background-light);
+      border-color: var(--border-color);
       cursor: not-allowed;
     }
 
     &:disabled ~ .base-checkbox__text {
-      color: $text-muted;
+      color: var(--text-secondary);
       cursor: not-allowed;
     }
   }
@@ -84,9 +83,9 @@ const handleChange = (event: Event) => {
     position: relative;
     width: 20px;
     height: 20px;
-    border: 2px solid $border-color;
+    border: 2px solid var(--border-color);
     border-radius: 4px;
-    background-color: $background-white;
+    background-color: var(--background-white);
     margin-right: 12px;
     transition: all 0.2s;
     flex-shrink: 0;
